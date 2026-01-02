@@ -21,7 +21,7 @@ Where as $n_x,n_y$ are the width and height of the 2D-lattice and $\vec\omega_{k
 G_s(\vec\omega_{kl}) &= \frac{\frac{I_X(\vec\omega_{kl}) - I_Y(\vec\omega_{kl})}{f(\vec\omega_{kl})}}{\frac{I_X(\vec\omega_{kl}) + I_Y(\vec\omega_{kl})}{f(\vec\omega_{kl})}}\\
 &=\frac{I_X(\vec\omega_{kl}) - I_Y(\vec\omega_{kl})}{I_X(\vec\omega_{kl}) + I_Y(\vec\omega_{kl})} \sim_{H_0}\mathcal U(-1,1)
 \end{align*}
-Leaving out duplicate values (because they perfectly correlate, caused by the symmetry property of the periodogram) and frequencies unequal to $0$ and $\pi$ (because they do not converge to an exponetial distribution). Now aggregating and normalizing should yield at least in the asymptotic sense a Z-statstic:
+Leaving out duplicate values (because they perfectly correlate, caused by the symmetry property of the periodogram) and frequencies unequal to $0$ and $\pi$ (because they do not converge to an exponetial distribution). Note how we divide both the numerator and denominator by $f(\vec\omega)$. Under $H_0$, $G_s$ becomes self normalizing, meaning the values are scaled by the value of the true spectral density. Asymptotically this is just a transformation of exponentially distributed random variables without any unknown rates. Now aggregating and normalizing should yield at least in the asymptotic sense a Z-statstic:
 \begin{align*}
 PT_3 &:= \sqrt{n_x\, n_y} \frac{\overline{|G_s|}- \mathbb E_{H_0}(|G_s|)}{\sqrt{Var_{H_0}(|G_s|)}}\\
 &=\sqrt{n_x\, n_y} \sqrt{12}(\overline{|G_s|}-1/2)\underset{clt}{\longrightarrow}\mathcal N(0,1)  \quad \text{as }n_x,n_y\to\infty    
@@ -29,7 +29,7 @@ PT_3 &:= \sqrt{n_x\, n_y} \frac{\overline{|G_s|}- \mathbb E_{H_0}(|G_s|)}{\sqrt{
 
 Where $\overline{|G_s|}$ is the average of all $G_s$.
 \subsection{Consistency: Proof Sketch}
-In the event, that $H_1$ is true, $\overline{|G_s|}$ will have an expectation strictly larger than $1/2$:
+In the event, that $H_1$ is true, $|G_s|$ will have an expectation strictly larger than $1/2$:
 
 \begin{align*}
 \mathbb{E}(|G_s|)
@@ -47,7 +47,7 @@ In the event, that $H_1$ is true, $\overline{|G_s|}$ will have an expectation st
          \log\!\left(\frac{4r}{(1+r)^2}\right) + \frac{1}{2} - 1
          > 0 \text{ for } r \neq 1.
 \end{align*}
-Then we can partition the expectation into parts that violate the null hypothesis ($B:= \{\vec\omega_{kl}\in A\}$) and parts that don't. For set $B$ we choose $r$ to be a constant, sucht that $r = \min_{\vec\omega_{kl}\in B} r(\vec\omega_{kl})$.:
+We can then partition the average $\overline{|G_s|}$ into parts that violate the null hypothesis ($B:= \{\vec\omega_{kl}\in A\}$) and parts that don't. For set $B$ we choose $r$ to be a constant, sucht that $r = \min_{\vec\omega_{kl}\in B} r(\vec\omega_{kl})$.:
 \[
 \overline{|G_s|} = \frac 1{n-\#B} \sum_{\vec\omega_{kl} \notin B}|G_s(\vec\omega_{kl})| + \frac 1{\#B} \sum_{\vec\omega_{kl} \in B}|G_s(\vec\omega_{kl})|
 \]

@@ -3,3 +3,5 @@
 \contentsline {subsection}{\numberline {2.1}Formalization}{3}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Consistency: Proof Sketch}{4}{subsection.2.2}%
 \contentsline {section}{\numberline {3}Power and Size Simulations}{4}{section.3}%
+\contentsline {paragraph}{Size Simulations}{4}{section*.3}%
+\contentsline {paragraph}{Power Simulations}{4}{section*.5}%
